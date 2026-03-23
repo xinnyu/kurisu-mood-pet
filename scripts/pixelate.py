@@ -37,10 +37,15 @@ def pixelate(
     """
     img = Image.open(input_path).convert('RGBA')
 
-    # Crop to content
+    # Crop to content, then add transparent padding around it
     bbox = img.getbbox()
     if bbox:
         img = img.crop(bbox)
+        # Add padding as transparent border (works even if content touches edge)
+        pad = max(6, int(img.height * 0.03))
+        padded = Image.new('RGBA', (img.width + pad * 2, img.height + pad * 2), (0, 0, 0, 0))
+        padded.paste(img, (pad, pad))
+        img = padded
 
     # Calculate dimensions maintaining aspect ratio
     aspect = img.width / img.height
