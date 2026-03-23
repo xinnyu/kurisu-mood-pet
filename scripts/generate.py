@@ -22,6 +22,10 @@ OUTFIT_DIRS = {
     "standard": os.path.join(SKILL_DIR, "assets", "sprites"),
     "labcoat": os.path.join(SKILL_DIR, "assets", "sprites_labcoat"),
     "cosplay": os.path.join(SKILL_DIR, "assets", "sprites_cosplay"),
+    "amadeus": os.path.join(SKILL_DIR, "assets", "sprites_amadeus"),
+    "casual": os.path.join(SKILL_DIR, "assets", "sprites_casual"),
+    "kimono": os.path.join(SKILL_DIR, "assets", "sprites_kimono"),
+    "labcoat_gadget": os.path.join(SKILL_DIR, "assets", "sprites_labcoat_gadget"),
 }
 
 sys.path.insert(0, SCRIPT_DIR)
@@ -156,7 +160,7 @@ def render_terminal(image_path, term_width=None):
 def main():
     parser = argparse.ArgumentParser(description="Generate Kurisu pixel art")
     parser.add_argument("--sprite", help="Sprite filename (e.g. crs_ala03a.png)")
-    parser.add_argument("--outfit", choices=["standard", "labcoat", "cosplay"],
+    parser.add_argument("--outfit", choices=list(OUTFIT_DIRS.keys()),
                         help="Outfit to use")
     parser.add_argument("--output", help="Output PNG path")
     parser.add_argument("--random", action="store_true", help="Pick random sprite")

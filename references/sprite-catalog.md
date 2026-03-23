@@ -2,22 +2,44 @@
 
 Use this catalog to select the best sprite for a given emotion/mood description.
 
-## Naming Convention
+## Naming Conventions
+
+### Original SG sprites (standard, labcoat, cosplay)
 
 Files: `crs_{outfit}{distance}{group}{number}a.png`
 
-- **Outfit prefix in filename**: `a` = standard & cosplay (same filenames, different directories), `b` = labcoat
+- **Outfit prefix**: `a` = standard & cosplay (same filenames, different dirs), `b` = labcoat
 - **Distance**: `l` = close-up, `m` = medium, `s` = full-body
-- **Group**: `a` = neutral/serious pose, `b` = arms-crossed/defensive pose, `c` = relaxed/casual pose
+- **Group**: `a` = neutral/serious, `b` = arms-crossed, `c` = relaxed/casual
 - **Number**: `01`–`09` (groups a,b) or `01`–`06` (group c)
+
+### SG0 / Darling sprites (amadeus, casual, kimono, labcoat_gadget)
+
+Files: `CRS_{outfit}{distance}{group}_4000{emotion}{mouth}.png`
+
+- **Outfit prefix**: `J` = amadeus, `A` = casual, `E` = kimono, `F` = labcoat_gadget
+- **Distance**: `L` = close-up, `M` = medium, `S` = full-body
+- **Group**: `A` = neutral, `B` = arms-crossed, `C` = casual, `D`/`E` = amadeus-specific
+- **Emotion**: `01`–`09` (same mapping as original)
+- **Mouth**: `00` = closed (use this), `01`/`02` = variants
+
+### Quick Reference for Claude
+
+When selecting a sprite, use these patterns:
+- Original outfits: `crs_ala01a.png` (lowercase)
+- New outfits: `CRS_ALA_40000100.png` (uppercase, use `00` mouth)
 
 ## Outfit Directories
 
-| Outfit | Directory | Description |
-|--------|-----------|-------------|
-| `standard` | `assets/sprites/` | White shirt, red tie, khaki jacket |
-| `labcoat` | `assets/sprites_labcoat/` | Future Gadget Lab white coat |
-| `cosplay` | `assets/sprites_cosplay/` | Phantom Breaker battle suit |
+| Outfit | Directory | Style | Description |
+|--------|-----------|-------|-------------|
+| `standard` | `assets/sprites/` | Original | White shirt, red tie, khaki jacket |
+| `labcoat` | `assets/sprites_labcoat/` | Original | Future Gadget Lab white coat |
+| `cosplay` | `assets/sprites_cosplay/` | Original | Phantom Breaker battle suit |
+| `amadeus` | `assets/sprites_amadeus/` | SG0 HD | AI digital avatar, formal white shirt |
+| `casual` | `assets/sprites_casual/` | SG0 HD | Shirt + khaki jacket (HD remake) |
+| `kimono` | `assets/sprites_kimono/` | Darling HD | Purple/lavender kimono |
+| `labcoat_gadget` | `assets/sprites_labcoat_gadget/` | Darling HD | Lab coat + Future Gadget No.12 |
 
 ## Emotion Map
 
@@ -75,4 +97,7 @@ Each number maps to the same emotion across all outfit/distance/pose combination
 | "难过" | `crs_ala09a.png` | sad + arms down = vulnerable |
 | "害羞脸红" | `crs_alc04a.png` | flustered + casual |
 | "战斗准备" | `crs_alb04a.png` (cosplay) | serious + arms crossed + battle suit |
+| "Amadeus模式" | `CRS_JLD_40000100.png` (amadeus) | AI avatar, formal, neutral |
+| "穿和服好美" | `CRS_ELC_40000300.png` (kimono) | happy + casual + kimono |
+| "高清版傲娇" | `CRS_ALB_40000300.png` (casual) | annoyed + HD art style |
 | Random/no description | Pick random outfit, random group, random number | Surprise the user |
