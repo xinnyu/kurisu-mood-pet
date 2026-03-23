@@ -54,8 +54,13 @@ git clone https://github.com/xinnyu/kurisu-mood-pet.git ~/.claude/skills/kurisu-
 ## Dependencies
 
 ```bash
-pip3 install Pillow pyobjc-framework-Cocoa
+pip3 install -r requirements.txt
 ```
+
+- **Pillow** — image processing (all platforms)
+- **pyobjc-framework-Cocoa** — floating window (macOS only, auto-skipped on other platforms)
+
+> **Note:** The floating desktop pet (`float.py`) is macOS-only. On Linux/Windows, use `generate.py --output` to generate PNG files.
 
 ## Credits
 

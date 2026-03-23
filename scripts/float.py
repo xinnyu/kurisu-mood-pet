@@ -8,6 +8,11 @@ Drag to move (position saved). Double-click to dismiss.
 import sys
 import os
 import json
+import platform
+
+if platform.system() != "Darwin":
+    print("Error: float.py requires macOS (uses AppKit). On other platforms, use generate.py --output to save PNG only.", file=sys.stderr)
+    sys.exit(1)
 
 import AppKit
 from AppKit import (
